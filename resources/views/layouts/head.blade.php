@@ -32,6 +32,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <!-- Wesal UI polish (must stay last) -->
 <link href="{{ asset('assets/css/wesal.css') }}?v=3" rel="stylesheet" />
+@if (request()->routeIs('finance.*'))
+    <link href="{{ asset('assets/css/finance.css') }}?v=1" rel="stylesheet" />
+@endif
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
 <!-- Sweet Alert css-->

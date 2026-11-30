@@ -11,7 +11,8 @@
     @include('layouts.head')
     @livewireStyles
 </head>
-<body>
+{{-- Module styling hook, e.g. "mod-finance" for every finance.* route --}}
+<body class="mod-{{ \Illuminate\Support\Str::before(request()->route()?->getName() ?? 'app', '.') }}">
 <div id="layout-wrapper">
     @include('layouts.main-header')
     @include('layouts.main-sidebar')

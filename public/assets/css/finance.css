@@ -1,0 +1,190 @@
+/* ==========================================================================
+   Wesal CRM — Finance module styling (scoped to body.mod-finance)
+   Pure presentation: no markup/logic changes required.
+   ========================================================================== */
+.mod-finance {
+    --fn-income: #0ab39c;
+    --fn-expense: #f06548;
+    --fn-primary: #405189;
+    --fn-ink: #1f2430;
+    --fn-muted: #878a99;
+    --fn-line: #edf0f4;
+    --fn-surface: #fff;
+    --fn-soft: #f8f9fc;
+    --fn-radius: 8px;
+    --fn-radius-sm: 6px;
+}
+
+/* ---------- 1. Remove the "card inside a card" page wrapper ---------- */
+.mod-finance .page-content .container-fluid > .card {
+    background: transparent;
+    border: 0;
+    box-shadow: none !important;
+    margin-bottom: 0;
+}
+.mod-finance .page-content .container-fluid > .card > .card-body { padding: 0; }
+/* Wrapper headings duplicate (and on some pages mislabel) the component's own header. */
+.mod-finance .page-content .container-fluid > .card > .card-body > h4.mb-4 { display: none; }
+
+/* ---------- 2. One consistent card style for every finance panel ---------- */
+.mod-finance .page-content .card {
+    border: 1px solid var(--fn-line) !important;
+    border-radius: var(--fn-radius) !important;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .06) !important;
+    margin-bottom: 1.25rem;
+}
+.mod-finance .page-content .container-fluid > .card { border: 0 !important; box-shadow: none !important; }
+.mod-finance .card-body.p-5 { padding: 1.5rem !important; }
+.mod-finance .card-body.p-4 { padding: 1.25rem !important; }
+.mod-finance .card-header {
+    background: var(--fn-surface) !important;
+    border-bottom: 1px solid var(--fn-line) !important;
+    padding: .9rem 1.25rem !important;
+}
+.mod-finance .card-header h5,
+.mod-finance .card-header h4,
+.mod-finance .card-title { font-size: 1rem; font-weight: 800; color: var(--fn-ink); margin: 0; }
+.mod-finance .card-header .mdi,
+.mod-finance .card-header .ri { color: var(--fn-primary) !important; }
+
+/* Page header block inside the transactions card */
+.mod-finance .card-body > .d-flex.mb-5 { margin-bottom: 1.5rem !important; padding-bottom: 1.25rem; border-bottom: 1px solid var(--fn-line); }
+.mod-finance .card-body > .d-flex.mb-5 h4 { font-size: 1.15rem; font-weight: 800; color: var(--fn-ink); }
+.mod-finance .card-body > .d-flex.mb-5 p { font-size: .82rem; }
+
+/* Round header icons -> soft square tiles */
+.mod-finance .rounded-circle.p-3,
+.mod-finance .bg-opacity-10.p-3 {
+    width: 46px; height: 46px; padding: 0 !important;
+    display: inline-flex !important; align-items: center; justify-content: center;
+    border-radius: var(--fn-radius) !important;
+    background: color-mix(in srgb, var(--fn-primary) 10%, transparent) !important;
+    margin-inline-end: .85rem !important; margin-inline-start: 0 !important;
+}
+.mod-finance .rounded-circle.p-3 i,
+.mod-finance .bg-opacity-10.p-3 i { font-size: 1.35rem !important; color: var(--fn-primary) !important; }
+
+/* ---------- 3. Buttons ---------- */
+.mod-finance .btn { border-radius: var(--fn-radius-sm) !important; font-weight: 700; box-shadow: none !important; }
+.mod-finance .btn.px-4.py-2 { padding: .55rem 1.1rem !important; font-size: .86rem; }
+.mod-finance .btn-success { background: var(--fn-income); border-color: var(--fn-income); }
+.mod-finance .btn-danger { background: var(--fn-expense); border-color: var(--fn-expense); }
+.mod-finance .btn i, .mod-finance .btn .mdi { vertical-align: -1px; }
+
+/* ---------- 4. Inputs & input groups ---------- */
+.mod-finance .form-label { font-size: .82rem; font-weight: 700; color: #344054; margin-bottom: .4rem; }
+.mod-finance .form-control,
+.mod-finance .form-select {
+    min-height: 42px; font-size: .88rem; border-color: #d8dde5 !important; box-shadow: none !important;
+}
+.mod-finance .form-control:focus,
+.mod-finance .form-select:focus {
+    border-color: #8f9bd0 !important;
+    box-shadow: 0 0 0 3px rgba(64, 81, 137, .12) !important;
+}
+.mod-finance .input-group { flex-wrap: nowrap; box-shadow: none !important; }
+.mod-finance .input-group-text {
+    min-width: 42px; justify-content: center;
+    background: var(--fn-soft) !important; border-color: #d8dde5 !important;
+    color: var(--fn-muted); font-size: 1rem;
+}
+.mod-finance .input-group > .form-control.border-start-0,
+.mod-finance .input-group > .form-control.border-end-0 { border-inline: 1px solid #d8dde5 !important; }
+.mod-finance textarea.form-control { min-height: 90px; }
+.mod-finance .invalid-feedback { font-size: .76rem; }
+
+/* Switches: the markup removes Bootstrap's switch padding; lay it out with flex instead. */
+.mod-finance .form-check.form-switch {
+    display: inline-flex; align-items: center; gap: .6rem; padding: 0 !important; min-height: 38px; margin: 0;
+}
+.mod-finance .form-switch .form-check-input {
+    float: none !important; margin: 0 !important; flex: 0 0 auto;
+    width: 2.5rem !important; height: 1.35rem !important; border-radius: 2rem !important;
+    cursor: pointer; border-color: #cfd5de;
+}
+.mod-finance .form-switch .form-check-input:checked { background-color: var(--fn-income); border-color: var(--fn-income); }
+.mod-finance .form-switch .form-check-label { margin: 0 !important; font-size: .86rem; cursor: pointer; }
+
+/* ---------- 5. Tables ---------- */
+.mod-finance .table-responsive { border-radius: var(--fn-radius) !important; border-color: var(--fn-line) !important; box-shadow: none !important; }
+.mod-finance .table { font-size: .86rem; }
+.mod-finance .table > thead th {
+    background: var(--fn-soft) !important; color: #5b6478; font-size: .76rem; font-weight: 800;
+    text-transform: none; letter-spacing: .01em; padding: .8rem .9rem !important; border-bottom: 1px solid var(--fn-line);
+    white-space: nowrap;
+}
+.mod-finance .table > tbody td { padding: .8rem .9rem !important; border-color: var(--fn-line); vertical-align: middle; }
+.mod-finance .table > tbody tr:last-child td { border-bottom: 0; }
+.mod-finance .table-hover > tbody > tr:hover > * { background: #fafbfd; }
+/* Money never wraps; tabular digits line up in columns */
+.mod-finance .table td .fw-bold,
+.mod-finance .table td.text-end,
+.mod-finance .table td:has(> .fw-bold) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mod-finance .table .text-success.fw-bold, .mod-finance .table .text-success .fw-bold { color: var(--fn-income) !important; }
+.mod-finance .table .text-danger.fw-bold { color: var(--fn-expense) !important; }
+
+/* Row actions: compact, single line, never clipped */
+.mod-finance .table td:last-child .d-flex,
+.mod-finance .table td:last-child .btn-group { flex-wrap: nowrap; justify-content: flex-end; }
+.mod-finance .table .btn-sm {
+    display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap;
+    padding: .3rem .6rem !important; font-size: .76rem; line-height: 1.2;
+    border-radius: var(--fn-radius-sm) !important;
+}
+.mod-finance .table .btn-sm i,
+.mod-finance .table .btn-sm .mdi { font-size: .95rem; margin: 0 !important; }
+.mod-finance .table .btn-sm.btn-primary {
+    background: color-mix(in srgb, var(--fn-primary) 10%, #fff); color: var(--fn-primary); border-color: transparent;
+}
+.mod-finance .table .btn-sm.btn-primary:hover { background: var(--fn-primary); color: #fff; }
+.mod-finance .table .btn-outline-danger { border-color: transparent; background: color-mix(in srgb, var(--fn-expense) 9%, #fff); }
+.mod-finance .table .btn-outline-danger:hover { background: var(--fn-expense); color: #fff; }
+.mod-finance .table .btn-outline-primary { border-color: transparent; background: color-mix(in srgb, var(--fn-primary) 9%, #fff); }
+.mod-finance .table .btn-outline-primary:hover { background: var(--fn-primary); color: #fff; }
+
+/* ---------- 6. Badges: soft, readable, consistent ---------- */
+.mod-finance .badge {
+    font-size: .74rem !important; font-weight: 700; padding: .35em .7em !important;
+    border-radius: var(--fn-radius-sm) !important; letter-spacing: 0;
+}
+.mod-finance .badge.bg-opacity-10,
+.mod-finance .badge[class*="bg-"][class*="text-"] {
+    background: color-mix(in srgb, currentColor 12%, transparent) !important;
+}
+.mod-finance .badge.bg-success.bg-opacity-10, .mod-finance .badge.text-success { color: var(--fn-income) !important; }
+.mod-finance .badge.text-danger { color: var(--fn-expense) !important; }
+.mod-finance .badge.text-warning { color: #c48a1d !important; }
+.mod-finance .badge.text-info { color: #299cdb !important; }
+.mod-finance .badge.text-primary { color: var(--fn-primary) !important; }
+.mod-finance .badge.text-secondary { color: #6c757d !important; }
+
+/* ---------- 7. Search bar ---------- */
+.mod-finance .input-group.shadow-sm { box-shadow: none !important; }
+.mod-finance input[wire\:model\.debounce\.400ms="search"],
+.mod-finance input[wire\:model\.debounce\.500ms="search"] { min-height: 42px; }
+
+/* ---------- 8. Pagination row ---------- */
+.mod-finance nav[role="navigation"],
+.mod-finance .pagination { margin-top: 1rem; }
+.mod-finance .page-link { border-radius: var(--fn-radius-sm) !important; min-width: 34px; text-align: center; }
+
+/* ---------- 9. Transaction detail (show) ---------- */
+.mod-finance .page-content .border.rounded,
+.mod-finance .page-content .rounded-xl,
+.mod-finance .page-content .shadow-sm.rounded-lg { border-radius: var(--fn-radius) !important; }
+
+/* ---------- 10. Alerts ---------- */
+.mod-finance .alert { border-radius: var(--fn-radius-sm) !important; border: 1px solid transparent; font-size: .86rem; padding: .75rem 1rem; }
+.mod-finance .alert-success { background: #ecfdf3; color: #067647; border-color: #abefc6; }
+.mod-finance .alert-danger { background: #fef3f2; color: #b42318; border-color: #fecdca; }
+
+/* ---------- 11. Modals ---------- */
+.mod-finance .modal-content { border: 0; border-radius: var(--fn-radius) !important; box-shadow: 0 20px 40px rgba(16, 24, 40, .18); }
+.mod-finance .modal-header { border-bottom: 1px solid var(--fn-line); }
+.mod-finance .modal-footer { border-top: 1px solid var(--fn-line); }
+
+@media (max-width: 767.98px) {
+    .mod-finance .card-body.p-5 { padding: 1rem !important; }
+    .mod-finance .card-body > .d-flex.mb-5 .d-flex.flex-wrap { width: 100%; }
+    .mod-finance .card-body > .d-flex.mb-5 .btn { flex: 1; }
+}

@@ -19,10 +19,13 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
-Auth::routes(['verify' => true, 'register' => false]);
+// Auth screens: own locale handling (they sit outside the localized group).
+Route::middleware('auth.locale')->group(function () {
+    Auth::routes(['verify' => true, 'register' => false]);
 
-Route::get('/', function () {
-    return Auth::check() ? redirect(RouteServiceProvider::HOME) : view('auth.login');
+    Route::get('/', function () {
+        return Auth::check() ? redirect(RouteServiceProvider::HOME) : redirect()->route('login');
+    });
 });
 
 Route::group(

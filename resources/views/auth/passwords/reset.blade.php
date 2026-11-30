@@ -1,65 +1,55 @@
-@extends('layouts.app')
+@extends('layouts.auth')
+
+@section('title', __('login_trans.set_new_title'))
 
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Reset Password') }}</div>
+    <span class="auth-card-icon"><i class="ri-lock-password-line"></i></span>
+    <h2 class="auth-title">{{ __('login_trans.set_new_title') }}</h2>
+    <p class="auth-intro">{{ __('login_trans.set_new_intro') }}</p>
 
-                <div class="card-body">
-                    <form method="POST" action="{{ route('password.update') }}">
-                        @csrf
+    <form method="POST" action="{{ route('password.update') }}" data-auth-form novalidate>
+        @csrf
+        <input type="hidden" name="token" value="{{ $token }}">
 
-                        <input type="hidden" name="token" value="{{ $token }}">
+        <div class="auth-field">
+            <div class="auth-label-row"><label class="auth-label" for="email">{{ __('login_trans.email') }}</label></div>
+            <div class="auth-input">
+                <i class="ri-mail-line"></i>
+                <input id="email" name="email" type="email" autocomplete="email" dir="ltr" required
+                       class="@error('email') is-invalid @enderror" value="{{ $email ?? old('email') }}">
+            </div>
+            @error('email') <div class="auth-error"><i class="ri-error-warning-line"></i>{{ $message }}</div> @enderror
+        </div>
 
-                        <div class="form-group row">
-                            <label for="email" class="col-md-4 col-form-label text-md-right">{{ __('E-Mail Address') }}</label>
+        <div class="auth-field">
+            <div class="auth-label-row"><label class="auth-label" for="password">{{ __('login_trans.new_password') }}</label></div>
+            <div class="auth-input">
+                <i class="ri-lock-2-line"></i>
+                <input id="password" name="password" type="password" autocomplete="new-password" required autofocus
+                       class="@error('password') is-invalid @enderror">
+                <button type="button" class="auth-toggle" data-toggle-password="password" aria-label="{{ __('login_trans.show_password') }}">
+                    <i class="ri-eye-line"></i>
+                </button>
+            </div>
+            @error('password') <div class="auth-error"><i class="ri-error-warning-line"></i>{{ $message }}</div> @enderror
+        </div>
 
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ $email ?? old('email') }}" required autocomplete="email" autofocus>
-
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="form-group row">
-                            <label for="password" class="col-md-4 col-form-label text-md-right">{{ __('Password') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password">
-
-                                @error('password')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="form-group row">
-                            <label for="password-confirm" class="col-md-4 col-form-label text-md-right">{{ __('Confirm Password') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
-                            </div>
-                        </div>
-
-                        <div class="form-group row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Reset Password') }}
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
+        <div class="auth-field">
+            <div class="auth-label-row"><label class="auth-label" for="password-confirm">{{ __('login_trans.confirm_password') }}</label></div>
+            <div class="auth-input">
+                <i class="ri-lock-2-line"></i>
+                <input id="password-confirm" name="password_confirmation" type="password" autocomplete="new-password" required>
             </div>
         </div>
-    </div>
-</div>
+
+        <button type="submit" class="auth-btn">
+            <span class="auth-spinner" aria-hidden="true"></span>
+            <i class="ri-check-double-line auth-btn-icon" aria-hidden="true"></i>
+            <span class="auth-btn-label">{{ __('login_trans.reset_submit') }}</span>
+        </button>
+    </form>
+
+    <a class="auth-link auth-back" href="{{ route('login') }}">
+        <i class="ri-arrow-{{ app()->getLocale() === 'ar' ? 'right' : 'left' }}-line"></i> {{ __('login_trans.back_to_login') }}
+    </a>
 @endsection

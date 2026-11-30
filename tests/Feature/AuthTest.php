@@ -13,9 +13,44 @@ class AuthTest extends TestCase
         }
     }
 
-    public function test_login_page_is_branded_wesal(): void
+    public function test_login_page_is_branded_wesal_and_arabic_by_default(): void
     {
-        $this->get(route('login'))->assertOk()->assertSee('WESAL CRM')->assertDontSee('SHENDY');
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('dir="rtl"', false)
+            ->assertSee('logo-wesal.png', false)
+            ->assertSee('auth.css', false)
+            ->assertSee('مرحبًا بعودتك')
+            ->assertSee('تسجيل الدخول')
+            ->assertDontSee('SHENDY');
+    }
+
+    public function test_login_page_language_can_be_switched(): void
+    {
+        $this->get(route('login', ['lang' => 'en']))
+            ->assertOk()
+            ->assertSee('dir="ltr"', false)
+            ->assertSee('Welcome back');
+
+        // Choice is remembered for the next request.
+        $this->get(route('login'))->assertSee('Welcome back');
+    }
+
+    public function test_failed_login_shows_translated_error_and_keeps_email(): void
+    {
+        $this->from(route('login'))->post(route('login'), ['email' => 'nobody@wesal.test', 'password' => 'wrong'])
+            ->assertRedirect(route('login'));
+
+        $this->get(route('login'))
+            ->assertSee(__('auth.failed', [], 'ar'))
+            ->assertSee('value="nobody@wesal.test"', false);
+    }
+
+    public function test_guest_root_redirects_to_login_and_reset_pages_render(): void
+    {
+        $this->get('/')->assertRedirect(route('login'));
+        $this->get(route('password.request'))->assertOk()->assertSee('استعادة كلمة المرور');
+        $this->get(route('password.reset', ['token' => 'abc', 'email' => 'a@b.c']))->assertOk()->assertSee('name="token" value="abc"', false);
     }
 
     public function test_public_registration_is_disabled(): void

@@ -16,15 +16,15 @@
 }
 
 /* ---------- 1. Remove the "card inside a card" page wrapper ---------- */
-.mod-finance .page-content .container-fluid > .card {
+.mod-finance .page-content > .container-fluid > .card {
     background: transparent;
     border: 0;
     box-shadow: none !important;
     margin-bottom: 0;
 }
-.mod-finance .page-content .container-fluid > .card > .card-body { padding: 0; }
+.mod-finance .page-content > .container-fluid > .card > .card-body { padding: 0; }
 /* Wrapper headings duplicate (and on some pages mislabel) the component's own header. */
-.mod-finance .page-content .container-fluid > .card > .card-body > h4.mb-4 { display: none; }
+.mod-finance .page-content > .container-fluid > .card > .card-body > h4.mb-4 { display: none; }
 
 /* ---------- 2. One consistent card style for every finance panel ---------- */
 .mod-finance .page-content .card {
@@ -33,7 +33,7 @@
     box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .06) !important;
     margin-bottom: 1.25rem;
 }
-.mod-finance .page-content .container-fluid > .card { border: 0 !important; box-shadow: none !important; }
+.mod-finance .page-content > .container-fluid > .card { border: 0 !important; box-shadow: none !important; }
 .mod-finance .card-body.p-5 { padding: 1.5rem !important; }
 .mod-finance .card-body.p-4 { padding: 1.25rem !important; }
 .mod-finance .card-header {
@@ -176,9 +176,30 @@
 .mod-finance .page-link { border-radius: var(--fn-radius-sm) !important; min-width: 34px; text-align: center; }
 
 /* ---------- 9. Transaction detail (show) ---------- */
-.mod-finance .page-content .border.rounded,
-.mod-finance .page-content .rounded-xl,
-.mod-finance .page-content .shadow-sm.rounded-lg { border-radius: var(--fn-radius) !important; }
+/* Items manage nests its own container: drop the extra gutters. */
+.mod-finance .page-content > .container-fluid > .card > .card-body > .container-fluid { padding: 0 !important; }
+
+/* Detail page uses utility (Tailwind-style) classes; align it with the system look. */
+.mod-finance .rounded-xl { border-radius: var(--fn-radius) !important; }
+.mod-finance .bg-white.rounded-xl.shadow { border: 1px solid var(--fn-line); box-shadow: 0 1px 3px rgba(16, 24, 40, .06) !important; padding: 1.5rem !important; }
+.mod-finance .rounded-full { border-radius: var(--fn-radius-sm) !important; }
+.mod-finance a.bg-indigo-600 { background: var(--fn-primary) !important; font-weight: 700; font-size: .86rem; padding: .5rem 1rem !important; }
+.mod-finance a.bg-indigo-600:hover { background: #34437a !important; }
+.mod-finance a.bg-gray-100 { background: #fff !important; border: 1px solid #d8dde5; font-weight: 700; font-size: .86rem; padding: .5rem 1rem !important; }
+.mod-finance .grid { display: grid; gap: 1rem !important; }
+.mod-finance .grid > .col-md-6 { width: auto; max-width: none; flex: none; padding: 0; margin: 0 !important; }
+.mod-finance .grid > .col-md-6 > div {
+    background: var(--fn-soft); border: 1px solid var(--fn-line) !important; border-radius: var(--fn-radius) !important;
+    padding: .9rem 1rem !important; align-items: center !important;
+}
+.mod-finance .grid > .col-md-6 > div > i {
+    width: 38px; height: 38px; flex: 0 0 38px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: var(--fn-radius-sm); background: #fff; border: 1px solid var(--fn-line); font-size: 1.15rem !important;
+}
+.mod-finance .grid > .col-md-6 small { font-size: .74rem; font-weight: 600; }
+.mod-finance .grid > .col-md-6 .fw-semibold { font-size: .95rem; color: var(--fn-ink); }
+.mod-finance .transaction-type { border-radius: var(--fn-radius-sm) !important; font-weight: 800; font-size: .8rem; }
+.mod-finance .border-b { border-bottom: 1px solid var(--fn-line) !important; }
 
 /* ---------- 10. Alerts ---------- */
 .mod-finance .alert { border-radius: var(--fn-radius-sm) !important; border: 1px solid transparent; font-size: .86rem; padding: .75rem 1rem; }

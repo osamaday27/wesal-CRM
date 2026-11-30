@@ -107,9 +107,8 @@
    "active" switch uses that id, so undo the preloader geometry here. */
 .mod-finance .form-switch input#status {
     position: static !important; inset: auto !important; left: auto !important; top: auto !important;
-    margin: 0 !important; background-color: #fff; background-image: var(--bs-form-switch-bg);
+    margin: 0 !important;
 }
-.mod-finance .form-switch input#status:checked { background-color: var(--fn-income); }
 .mod-finance .form-switch .form-check-label { margin: 0 !important; font-size: .86rem; cursor: pointer; }
 
 /* ---------- 5. Tables ---------- */

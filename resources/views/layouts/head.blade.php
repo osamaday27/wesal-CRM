@@ -33,7 +33,7 @@
 <!-- Wesal UI polish (must stay last) -->
 <link href="{{ asset('assets/css/wesal.css') }}?v=3" rel="stylesheet" />
 @if (request()->routeIs('finance.*'))
-    <link href="{{ asset('assets/css/finance.css') }}?v=1" rel="stylesheet" />
+    <link href="{{ asset('assets/css/finance.css') }}?v=2" rel="stylesheet" />
 @endif
 <meta name="csrf-token" content="{{ csrf_token() }}">
 

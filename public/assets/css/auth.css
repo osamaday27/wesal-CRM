@@ -208,3 +208,12 @@ body.auth-body {
 @media (prefers-reduced-motion: reduce) {
     .auth-preview, .auth-bars span { animation: none; }
 }
+
+/* Logo is a transparent PNG with navy text: present it on a light chip for contrast. */
+.auth-logo { display: inline-flex; align-self: flex-start; background: #fff; padding: .55rem .9rem;
+             border-radius: var(--a-radius); box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
+.auth-logo img { height: 48px; }
+.auth-mobile-logo { background: #fff; border: 1px solid var(--a-border); padding: .35rem .6rem; }
+/* Bars render at full height immediately; only a subtle fade on load. */
+.auth-bars span { animation: auth-fade .8s ease-out both; }
+@keyframes auth-fade { from { opacity: 0; } to { opacity: 1; } }

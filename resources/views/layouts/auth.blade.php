@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/css/auth.css') }}?v=2" rel="stylesheet">
+    <link href="{{ asset('assets/css/auth.css') }}?v=4" rel="stylesheet">
 </head>
 <body class="auth-body">
 <div class="auth-shell">
